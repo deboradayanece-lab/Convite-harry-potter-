@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convite Harry Potter</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* Fundo: Noite Mística de Hogwarts (Alterado) */
+html, body { 
+    height:100%; 
+    font-family:'Cormorant Garamond', Georgia, serif; 
+    overflow:hidden; 
+    display:flex; 
+    justify-content:center; 
+    align-items:center; 
+    /* NOVO FUNDO: Degradê Noturno/Roxo */
+    background: linear-gradient(to top, #000020, #0a052e, #1c004d); 
+    color:#ffd97a; 
+}
+
+/* 1. ESTILO DO CARTÃO DE CONVITE (Pergaminho) */
+.invitation-card {
+    position: relative; 
+    width: 90%; 
+    max-width: 600px; 
+    padding: 50px 40px;
+    background-color: #f5e6c7; 
+    color: #3e1a00; 
+    border: 5px double #854c1d; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); 
+    text-align: center;
+    line-height: 1.6;
+    z-index: 5; 
+    border-radius: 5px;
+}
+
+.main-title {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    color: #854c1d; 
+}
+
+.content p {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.details {
+    margin: 30px 0;
+    padding: 15px;
+    border: 1px dashed #a07d4b;
+    background-color: #fcf6e9;
+}
+
+.signature {
+    margin-top: 25px;
+    font-style: italic;
+    color: #854c1d;
+}
+
+/* Brasão */
+.hogwarts-crest {
+    width: 100px;
+    height: auto;
+    margin-bottom: 15px;
+    filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.3));
+}
+
+/* 2. ESTILO DA CORUJA FLUTUANTE */
+.floating-owl { 
+    position:fixed; 
+    z-index:1; 
+    pointer-events:none; 
+    filter:drop-shadow(0 6px 12px rgba(0,0,0,0.6)); 
+    animation: floatUpOwl 15s linear infinite; 
+}
+
+/* Keyframes de balanço/fuga */
+@keyframes floatUpOwl { 
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0;} 
+    10% { opacity: 0.35;} 
+    30% { transform: translateY(70vh) rotate(5deg); } 
+    50% { opacity: 0.55; transform: translateY(30vh) rotate(-5deg); } 
+    70% { transform: translateY(0vh) rotate(5deg); } 
+    100% { transform: translateY(-140vh) rotate(0deg); opacity: 0; } 
+}
+
+/* 3. ESTILO DOS BOTÕES (NOVO) */
+.rsvp-buttons {
+    margin-top: 40px;
+    padding: 20px 0 30px;
+    border-top: 1px dashed #a07d4b;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: relative; 
+    min-height: 100px; 
+}
+
+.rsvp-buttons button {
+    padding: 10px 20px;
+    border: 2px solid #854c1d;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-family: 'Cormorant Garamond', serif;
+    border-radius: 5px;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-yes {
+    background-color: #5cb85c; 
+    color: white;
+}
+
+.btn-yes:hover {
+    background-color: #4cae4c;
+}
+
+.btn-no {
+    background-color: #d9534f; 
+    color: white;
+    transition: transform 0.2s ease-out; /* Suaviza a fuga */
+    /* Para o JavaScript: o botão fugitivo precisa de 'position: absolute' aplicado via JS */
+}
+
+</style>
+</head>
+<body>
+
+<img class="floating-owl" src="https://i.imgur.com/lMvLT5m.png" style="left:40%;width:90px;">
+
+<main class="invitation-card">
+    <header class="crest-container">
+        <img src="https://i.imgur.com/g8rX9zO.png" alt="Brasão de Hogwarts" class="hogwarts-crest">
+    </header>
+    
+    <h1 class="main-title">CONVITE OFICIAL</h1>
+    
+    <div class="content">
+        <p>Prezado(a) [Nome do Convidado],</p>
+        <p class="acceptance-text">Temos o prazer de informar que você foi aceito(a) para uma celebração mágica em homenagem a <strong>[Nome do Aniversariante]</strong>!</p>
+        
+        <section class="details">
+            <p><strong>Local:</strong> Salão Principal de Hogwarts ([Seu Endereço])</p>
+            <p><strong>Dia e Hora:</strong> Sábado, 31 de Outubro, às 19:00h</p>
+            <p><strong>Traje:</strong> Vestes de Bruxo(a) ou Casual Mágico</p>
+        </section>
+        
+        <p class="signature">Esperamos por você!<br>A Comissão Organizadora de Festas de Hogwarts</p>
+    </div>
+
+    <section class="rsvp-buttons">
+        <button class="btn-yes" onclick="alert('Excelente! Mal podemos esperar!')">Sim, eu irei!</button>
+        <button class="btn-no" id="fugitive-btn">Não posso ir</button>
+    </section>
+    
+</main>
+
+<script>
+    // Referência ao botão fugitivo e seu contêiner pai
+    const fugitiveBtn = document.getElementById('fugitive-btn');
+    const container = document.querySelector('.rsvp-buttons');
+
+    // Listener para o evento de passar o mouse por cima
+    fugitiveBtn.addEventListener('mouseover', function() {
+        // Obter as dimensões do contêiner para calcular o espaço de fuga
+        const containerRect = container.getBoundingClientRect();
+        
+        // Calcular uma nova posição aleatória (X e Y) dentro do espaço
+        const newX = Math.random() * (containerRect.width - 80); // -80 para evitar que o botão saia completamente das bordas laterais
+        const newY = Math.random() * (containerRect.height * 2 - 40); // Maior espaço vertical para a fuga
+
+        // Mudar o estilo CSS para mover o botão
+        this.style.position = 'absolute';
+        this.style.transform = `translate(${newX}px, ${newY}px)`;
+        this.style.transition = 'transform 0.2s ease-out';
+    });
+</script>
+
+</body>
+</html>
